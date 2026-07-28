@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deadlytics Smart Infrastructure</title>
+  <meta name="description" content="Smart infrastructure platform for campus building, asset, faculty, and equipment management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-visual">
+      <div class="orbital-grid"></div>
+      <div class="auth-brand">
+        <div class="brand-mark">DI</div>
+        <div>
+          <h1>Deadlytics Smart Infrastructure</h1>
+          <p>Manage campus facilities, classrooms, labs, QR asset tracking, and maintenance workflows.</p>
+        </div>
+      </div>
+      <div class="auth-metrics">
+        <div><strong>QR</strong><span>Traceability</span></div>
+        <div><strong>2D</strong><span>Building Map</span></div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div id="login-panel" class="glass-panel">
+        <h2>Sign in</h2>
+        <p class="muted">Use your inventory account or create a new one.</p>
+        <form id="login-form">
+          <label>Username</label>
+          <input id="login-username" class="form-input" autocomplete="username" />
+          <label>Password</label>
+          <input id="login-password" class="form-input" type="password" autocomplete="current-password" />
+          <div id="login-error" class="form-error"></div>
+          <button class="btn btn-blue full" type="submit"><i class="ti ti-login-2"></i> Enter Platform</button>
+        </form>
+        <button class="text-btn" onclick="showSignup()">Create a new account</button>
+      </div>
+
+      <div id="signup-panel" class="glass-panel" style="display:none">
+        <h2>Create account</h2>
+        <form id="signup-form">
+          <label>Full Name</label>
+          <input id="signup-name" class="form-input" placeholder="Dr. A. Mehta" />
+          <label>Username</label>
+          <input id="signup-username" class="form-input" />
+          <label>Password</label>
+          <input id="signup-password" class="form-input" type="password" />
+          <label>Role</label>
+          <select id="signup-role" class="form-select">
+            <option value="hod">HOD</option>
+            <option value="faculty">Faculty</option>
+            <option value="student">Student</option>
+          </select>
+          <div id="signup-error" class="form-error"></div>
+          <button class="btn btn-blue full" type="submit"><i class="ti ti-user-plus"></i> Create Account</button>
+        </form>
+        <button class="text-btn" onclick="showLogin()">Back to sign in</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell" style="display:none">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-box">DI</div>
+        <div>
+          <h2>Smart Infrastructure</h2>
+          <p>Campus operations console</p>
+        </div>
+      </div>
+
+      <div class="sidebar-user">
+        <div id="sidebar-avatar" class="avatar">DK</div>
+        <div>
+          <strong id="sidebar-user-name">User</strong>
+          <span id="sidebar-user-role">HOD</span>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-page="dashboard"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-page="schedule"><i class="ti ti-calendar-time"></i><span>Schedule</span></button>
+        <button class="nav-item" data-page="qr"><i class="ti ti-qrcode"></i><span>QR Inventory</span></button>
+        <button class="nav-item" data-page="building"><i class="ti ti-building-community"></i><span>Smart Building</span></button>
+        <button class="nav-item" data-page="floors"><i class="ti ti-building-skyscraper"></i><span>Floors</span></button>
+        <button class="nav-item" data-page="rooms"><i class="ti ti-door"></i><span>Rooms</span></button>
+        <button class="nav-item" data-page="inventory"><i class="ti ti-package"></i><span>Inventory</span></button>
+        <button class="nav-item" data-page="maintenance"><i class="ti ti-tool"></i><span>Maintenance</span></button>
+        <button class="nav-item" data-page="pending"><i class="ti ti-clock-check"></i><span>Requests</span><b id="pending-badge" class="nav-badge">0</b></button>
+        <button class="nav-item" data-page="approved"><i class="ti ti-circle-check"></i><span>Approved</span></button>
+        <button class="nav-item" data-page="users" data-hod-only><i class="ti ti-users-group"></i><span>Users</span></button>
+        <button class="nav-item" data-page="faculty" data-hod-only><i class="ti ti-user-check"></i><span>Faculty</span></button>
+        <button class="nav-item" data-page="settings"><i class="ti ti-settings"></i><span>Settings</span></button>
+      </nav>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Smart Infrastructure System</span>
+          <h1 id="topbar-page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-tools">
+          <div class="search-wrap"><i class="ti ti-search"></i><input id="global-search" placeholder="Search room, item, QR, serial..." /></div>
+          <button class="btn btn-blue top-shortcut" onclick="renderPage('qr')"><i class="ti ti-qrcode"></i> QR</button>
+          <button class="btn btn-outline top-shortcut" onclick="renderPage('inventory')"><i class="ti ti-package"></i> Inventory</button>
+          <span id="topbar-role-pill" class="role-pill">HOD Access</span>
+          <button id="theme-toggle" class="icon-btn" title="Toggle theme"><i class="ti ti-moon"></i></button>
+          <button class="icon-btn" onclick="logout()" title="Sign out"><i class="ti ti-logout"></i></button>
+        </div>
+      </header>
+      <main id="content" class="content"></main>
+    </section>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="assets/qrious.min.js"></script>
+  <script src="assets/html5-qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
